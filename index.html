@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N7 Company | Painel</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Inter,Arial,sans-serif;
+}
+
+:root{
+    --bg:#080b12;
+    --card:#10151f;
+    --card2:#151b27;
+    --border:#232b3a;
+    --text:#f5f7fa;
+    --muted:#8e99aa;
+    --primary:#6c63ff;
+    --primary2:#8b84ff;
+    --green:#22c55e;
+    --red:#ef4444;
+    --yellow:#f59e0b;
+    --blue:#3b82f6;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+}
+
+button,input,select,textarea{
+    font:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.app{
+    display:flex;
+    min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:255px;
+    background:#0b0f17;
+    border-right:1px solid var(--border);
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    padding:20px 14px;
+    z-index:20;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 10px 25px;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    background:linear-gradient(135deg,var(--primary),#a855f7);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:19px;
+    font-weight:900;
+}
+
+.logo-text strong{
+    display:block;
+    font-size:19px;
+}
+
+.logo-text span{
+    color:var(--muted);
+    font-size:11px;
+}
+
+.menu{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.menu-title{
+    font-size:10px;
+    color:#657083;
+    margin:18px 10px 7px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+.menu button{
+    border:0;
+    background:transparent;
+    color:#9ba5b5;
+    padding:11px 12px;
+    border-radius:9px;
+    text-align:left;
+    width:100%;
+    transition:.2s;
+}
+
+.menu button:hover,
+.menu button.active{
+    background:#171d2a;
+    color:white;
+}
+
+.menu button.active{
+    border-left:3px solid var(--primary);
+}
+
+/* MAIN */
+
+.main{
+    margin-left:255px;
+    width:calc(100% - 255px);
+}
+
+.topbar{
+    height:70px;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    background:#0a0e15;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.topbar-title{
+    font-size:18px;
+    font-weight:700;
+}
+
+.top-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.icon-btn{
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    border:1px solid var(--border);
+    background:var(--card);
+    color:white;
+}
+
+.avatar{
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),#a855f7);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.content{
+    padding:28px;
+}
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+
+/* DASHBOARD */
+
+.welcome{
+    margin-bottom:24px;
+}
+
+.welcome h1{
+    font-size:27px;
+    margin-bottom:6px;
+}
+
+.welcome p{
+    color:var(--muted);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:20px;
+}
+
+.metric-card{
+    position:relative;
+    overflow:hidden;
+}
+
+.metric-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.metric-label{
+    color:var(--muted);
+    font-size:13px;
+}
+
+.metric-icon{
+    width:36px;
+    height:36px;
+    border-radius:9px;
+    background:#191f2c;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.metric-value{
+    font-size:27px;
+    font-weight:800;
+    margin-top:16px;
+}
+
+.metric-sub{
+    margin-top:8px;
+    font-size:12px;
+    color:var(--muted);
+}
+
+.green{
+    color:var(--green);
+}
+
+.red{
+    color:var(--red);
+}
+
+.yellow{
+    color:var(--yellow);
+}
+
+.blue{
+    color:var(--blue);
+}
+
+.grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.card-title{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:18px;
+}
+
+.card-title h3{
+    font-size:16px;
+}
+
+.card-title span{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* TABLE */
+
+.table-wrap{
+    overflow:auto;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th{
+    text-align:left;
+    color:#697486;
+    font-size:11px;
+    text-transform:uppercase;
+    padding:12px;
+    border-bottom:1px solid var(--border);
+}
+
+td{
+    padding:14px 12px;
+    border-bottom:1px solid #1d2430;
+    font-size:13px;
+}
+
+.badge{
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:11px;
+    display:inline-block;
+}
+
+.badge.green{
+    background:#12351f;
+    color:#55dc7f;
+}
+
+.badge.red{
+    background:#351619;
+    color:#ff7373;
+}
+
+.badge.yellow{
+    background:#3b2b0c;
+    color:#f7bd4d;
+}
+
+.badge.blue{
+    background:#102a49;
+    color:#67a8ff;
+}
+
+/* BUTTONS */
+
+.btn{
+    border:0;
+    padding:10px 15px;
+    border-radius:8px;
+    color:white;
+    background:var(--primary);
+    font-weight:600;
+}
+
+.btn:hover{
+    background:var(--primary2);
+}
+
+.btn-secondary{
+    background:#1b2230;
+    border:1px solid var(--border);
+}
+
+.btn-danger{
+    background:#3b1619;
+    color:#ff7676;
+}
+
+.btn-small{
+    padding:7px 10px;
+    font-size:11px;
+}
+
+/* PAGE HEADER */
+
+.page-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
+}
+
+.page-header h2{
+    font-size:24px;
+}
+
+.page-header p{
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
+}
+
+.filters{
+    display:flex;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.input,
+select,
+textarea{
+    background:#0d121b;
+    border:1px solid var(--border);
+    color:white;
+    padding:11px 12px;
+    border-radius:8px;
+    outline:none;
+    width:100%;
+}
+
+.input:focus,
+select:focus,
+textarea:focus{
+    border-color:var(--primary);
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:100;
+    padding:20px;
+}
+
+.modal.show{
+    display:flex;
+}
+
+.modal-box{
+    background:#10151f;
+    border:1px solid var(--border);
+    border-radius:15px;
+    width:100%;
+    max-width:550px;
+    max-height:90vh;
+    overflow:auto;
+    padding:24px;
+}
+
+.modal-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.modal-header button{
+    background:none;
+    border:0;
+    color:#8993a5;
+    font-size:22px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+
+.form-group{
+    margin-bottom:14px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+    color:#a3adbd;
+    font-size:12px;
+    margin-bottom:7px;
+}
+
+.modal-footer{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:20px;
+}
+
+/* CHART */
+
+.chart{
+    height:260px;
+    display:flex;
+    align-items:flex-end;
+    gap:12px;
+    padding-top:25px;
+}
+
+.bar-container{
+    flex:1;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    align-items:center;
+    gap:8px;
+}
+
+.bar{
+    width:70%;
+    max-width:55px;
+    background:linear-gradient(to top,var(--primary),#9a93ff);
+    border-radius:6px 6px 2px 2px;
+    min-height:4px;
+}
+
+.bar-label{
+    color:#707b8c;
+    font-size:10px;
+}
+
+.bar-value{
+    font-size:10px;
+    color:#abb4c2;
+}
+
+/* CALENDAR */
+
+.calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:5px;
+}
+
+.calendar-head{
+    color:#778194;
+    text-align:center;
+    font-size:11px;
+    padding:8px;
+}
+
+.day{
+    min-height:100px;
+    background:#0d121b;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px;
+}
+
+.day-number{
+    font-size:11px;
+    color:#a7b0bf;
+}
+
+.event{
+    background:#25205a;
+    border-left:3px solid var(--primary);
+    padding:5px;
+    margin-top:6px;
+    border-radius:4px;
+    font-size:9px;
+}
+
+/* MOBILE */
+
+.mobile-menu{
+    display:none;
+}
+
+@media(max-width:1000px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .grid-2{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px){
+
+    .sidebar{
+        transform:translateX(-100%);
+        transition:.25s;
+    }
+
+    .sidebar.open{
+        transform:translateX(0);
+    }
+
+    .main{
+        margin-left:0;
+        width:100%;
+    }
+
+    .mobile-menu{
+        display:block;
+        margin-right:10px;
+    }
+
+    .topbar{
+        padding:0 15px;
+    }
+
+    .content{
+        padding:18px 14px;
+    }
+
+    .cards{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .card{
+        padding:15px;
+    }
+
+    .metric-value{
+        font-size:21px;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .page-header{
+        align-items:flex-start;
+        gap:10px;
+    }
+
+    .page-header .btn{
+        white-space:nowrap;
+    }
+
+    .calendar{
+        min-width:700px;
+    }
+
+    .calendar-wrap{
+        overflow:auto;
+    }
+}
+
+@media(max-width:450px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+        <div class="logo-icon">N7</div>
+        <div class="logo-text">
+            <strong>N7 Company</strong>
+            <span>Marketing Intelligence</span>
+        </div>
+    </div>
+
+    <div class="menu">
+
+        <div class="menu-title">Principal</div>
+
+        <button class="active" onclick="showPage('dashboard',this)">▣ Dashboard</button>
+
+        <div class="menu-title">Clientes</div>
+
+        <button onclick="showPage('clientes',this)">♙ Clientes</button>
+        <button onclick="showPage('contratos',this)">▤ Contratos</button>
+
+        <div class="menu-title">Conteúdo</div>
+
+        <button onclick="showPage('conteudo',this)">▦ Calendário</button>
+        <button onclick="showPage('aprovacoes',this)">✓ Aprovações</button>
+
+        <div class="menu-title">Marketing</div>
+
+        <button onclick="showPage('trafego',this)">◉ Tráfego</button>
+        <button onclick="showPage('vendas',this)">↗ Vendas</button>
+
+        <div class="menu-title">Gestão</div>
+
+        <button onclick="showPage('relatorios',this)">▤ Relatórios</button>
+        <button onclick="showPage('financeiro',this)">R$ Financeiro</button>
+
+    </div>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center">
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="topbar-title" id="topTitle">Dashboard</div>
+    </div>
+
+    <div class="top-actions">
+        <button class="icon-btn" onclick="backupData()">↓</button>
+        <div class="avatar">N7</div>
+    </div>
+
+</header>
+
+<div class="content">
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="page active">
+
+<div class="welcome">
+    <h1>Olá, N7 👋</h1>
+    <p>Visão geral da sua agência.</p>
+</div>
+
+<div class="cards">
+
+<div class="card metric-card">
+    <div class="metric-top">
+        <span class="metric-label">Clientes ativos</span>
+        <div class="metric-icon">♙</div>
+    </div>
+    <div class="metric-value" id="dashClientes">0</div>
+    <div class="metric-sub green">clientes cadastrados</div>
+</div>
+
+<div class="card metric-card">
+    <div class="metric-top">
+        <span class="metric-label">Receita mensal</span>
+        <div class="metric-icon">R$</div>
+    </div>
+    <div class="metric-value" id="dashReceita">R$ 0</div>
+    <div class="metric-sub green">mensalidades ativas</div>
+</div>
+
+<div class="card metric-card">
+    <div class="metric-top">
+        <span class="metric-label">Leads</span>
+        <div class="metric-icon">◉</div>
+    </div>
+    <div class="metric-value" id="dashLeads">0</div>
+    <div class="metric-sub blue">leads registrados</div>
+</div>
+
+<div class="card metric-card">
+    <div class="metric-top">
+        <span class="metric-label">Vendas</span>
+        <div class="metric-icon">↗</div>
+    </div>
+    <div class="metric-value" id="dashVendas">R$ 0</div>
+    <div class="metric-sub green">vendas registradas</div>
+</div>
+
+</div>
+
+<div class="grid-2">
+
+<div class="card">
+    <div class="card-title">
+        <h3>Receita dos últimos meses</h3>
+        <span>Financeiro</span>
+    </div>
+    <div class="chart" id="revenueChart"></div>
+</div>
+
+<div class="card">
+    <div class="card-title">
+        <h3>Últimos clientes</h3>
+        <span id="clientCount">0</span>
+    </div>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Cliente</th>
+                <th>Plano</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="dashboardClients"></tbody>
+    </table>
+    </div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CLIENTES -->
+
+<section id="clientes" class="page">
+
+<div class="page-header">
+<div>
+<h2>Clientes</h2>
+<p>Gerencie os clientes da N7 Company.</p>
+</div>
+<button class="btn" onclick="openModal('clienteModal')">+ Novo cliente</button>
+</div>
+
+<div class="card">
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Empresa</th>
+<th>Plano</th>
+<th>Mensalidade</th>
+<th>Status</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="clientesTable"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONTRATOS -->
+
+<section id="contratos" class="page">
+
+<div class="page-header">
+<div>
+<h2>Contratos</h2>
+<p>Controle dos contratos dos clientes.</p>
+</div>
+<button class="btn" onclick="openModal('contratoModal')">+ Novo contrato</button>
+</div>
+
+<div class="card">
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Início</th>
+<th>Vencimento</th>
+<th>Valor</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="contratosTable"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- CONTEÚDO -->
+
+<section id="conteudo" class="page">
+
+<div class="page-header">
+<div>
+<h2>Calendário de Conteúdo</h2>
+<p>Planejamento de publicações.</p>
+</div>
+<button class="btn" onclick="openModal('conteudoModal')">+ Nova publicação</button>
+</div>
+
+<div class="card">
+
+<div class="calendar-wrap">
+
+<div class="calendar">
+
+<div class="calendar-head">DOM</div>
+<div class="calendar-head">SEG</div>
+<div class="calendar-head">TER</div>
+<div class="calendar-head">QUA</div>
+<div class="calendar-head">QUI</div>
+<div class="calendar-head">SEX</div>
+<div class="calendar-head">SÁB</div>
+
+<div id="calendarDays" style="display:contents"></div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- APROVAÇÕES -->
+
+<section id="aprovacoes" class="page">
+
+<div class="page-header">
+<div>
+<h2>Aprovações</h2>
+<p>Conteúdos aguardando aprovação.</p>
+</div>
+</div>
+
+<div class="card">
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Conteúdo</th>
+<th>Data</th>
+<th>Status</th>
+<th>Ação</th>
+</tr>
+</thead>
+
+<tbody id="aprovacoesTable"></tbody>
+
+</table>
+
+</div>
+</div>
+
+</section>
+
+<!-- TRÁFEGO -->
+
+<section id="trafego" class="page">
+
+<div class="page-header">
+<div>
+<h2>Tráfego Pago</h2>
+<p>Controle das campanhas e resultados.</p>
+</div>
+<button class="btn" onclick="openModal('trafegoModal')">+ Nova campanha</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="metric-label">Investimento</div>
+<div class="metric-value" id="trafInvest">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Leads</div>
+<div class="metric-value" id="trafLeads">0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">CPL médio</div>
+<div class="metric-value" id="trafCPL">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">ROAS</div>
+<div class="metric-value" id="trafROAS">0x</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Campanha</th>
+<th>Cliente</th>
+<th>Investimento</th>
+<th>Leads</th>
+<th>CPL</th>
+<th>Faturamento</th>
+<th>ROAS</th>
+</tr>
+</thead>
+
+<tbody id="trafegoTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VENDAS -->
+
+<section id="vendas" class="page">
+
+<div class="page-header">
+<div>
+<h2>Vendas & CRM</h2>
+<p>Leads, follow-up, propostas e vendas.</p>
+</div>
+<button class="btn" onclick="openModal('leadModal')">+ Novo lead</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="metric-label">Leads</div>
+<div class="metric-value" id="salesLeads">0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Propostas</div>
+<div class="metric-value" id="salesPropostas">0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Vendas</div>
+<div class="metric-value" id="salesQtd">0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Faturamento</div>
+<div class="metric-value" id="salesTotal">R$ 0</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Lead</th>
+<th>WhatsApp</th>
+<th>Interesse</th>
+<th>Status</th>
+<th>Follow-up</th>
+<th>Valor</th>
+</tr>
+</thead>
+
+<tbody id="leadsTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RELATÓRIOS -->
+
+<section id="relatorios" class="page">
+
+<div class="page-header">
+<div>
+<h2>Relatórios</h2>
+<p>Indicadores e desempenho da agência.</p>
+</div>
+<button class="btn" onclick="gerarRelatorio()">Gerar relatório</button>
+</div>
+
+<div class="grid-2">
+
+<div class="card">
+<div class="card-title">
+<h3>Resumo do mês</h3>
+</div>
+
+<div id="reportSummary" style="line-height:2;color:#aab3c1"></div>
+
+</div>
+
+<div class="card">
+<div class="card-title">
+<h3>Exportação</h3>
+</div>
+
+<p style="color:#8e99aa;font-size:13px;margin-bottom:15px">
+Faça backup dos dados do painel para guardar ou transferir.
+</p>
+
+<button class="btn" onclick="backupData()">Exportar backup</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINANCEIRO -->
+
+<section id="financeiro" class="page">
+
+<div class="page-header">
+<div>
+<h2>Financeiro</h2>
+<p>Mensalidades, recebimentos, comissões e inadimplência.</p>
+</div>
+<button class="btn" onclick="openModal('pagamentoModal')">+ Novo recebimento</button>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="metric-label">Recebido</div>
+<div class="metric-value green" id="finRecebido">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">A receber</div>
+<div class="metric-value yellow" id="finReceber">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Inadimplente</div>
+<div class="metric-value red" id="finInadimplente">R$ 0</div>
+</div>
+
+<div class="card">
+<div class="metric-label">Comissões</div>
+<div class="metric-value" id="finComissao">R$ 0</div>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Cliente</th>
+<th>Valor</th>
+<th>Vencimento</th>
+<th>Status</th>
+<th>Comissão</th>
+</tr>
+</thead>
+
+<tbody id="financeiroTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+</main>
+
+</div>
+
+
+<!-- MODAL CLIENTE -->
+
+<div class="modal" id="clienteModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo cliente</h3>
+<button onclick="closeModal('clienteModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Nome do cliente</label>
+<input class="input" id="clienteNome" placeholder="Ex: João Silva">
+</div>
+
+<div class="form-group">
+<label>Empresa</label>
+<input class="input" id="clienteEmpresa" placeholder="Nome da empresa">
+</div>
+
+<div class="form-group">
+<label>Plano</label>
+<select id="clientePlano">
+<option>Plano Básico</option>
+<option>Plano Profissional</option>
+<option>Plano Premium</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Mensalidade</label>
+<input class="input" id="clienteValor" type="number" placeholder="200">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('clienteModal')">Cancelar</button>
+<button class="btn" onclick="addCliente()">Cadastrar</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MODAL CONTRATO -->
+
+<div class="modal" id="contratoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo contrato</h3>
+<button onclick="closeModal('contratoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="contratoCliente">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Data de início</label>
+<input class="input" id="contratoInicio" type="date">
+</div>
+
+<div class="form-group">
+<label>Vencimento</label>
+<input class="input" id="contratoVencimento" type="date">
+</div>
+
+<div class="form-group">
+<label>Valor</label>
+<input class="input" id="contratoValor" type="number">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('contratoModal')">Cancelar</button>
+<button class="btn" onclick="addContrato()">Cadastrar</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MODAL CONTEUDO -->
+
+<div class="modal" id="conteudoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Nova publicação</h3>
+<button onclick="closeModal('conteudoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="postCliente">
+</div>
+
+<div class="form-group">
+<label>Tema</label>
+<input class="input" id="postTema">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Data</label>
+<input class="input" id="postData" type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="postStatus">
+<option>Em produção</option>
+<option>Aguardando aprovação</option>
+<option>Aprovado</option>
+<option>Publicado</option>
+</select>
+</div>
+
+</div>
+
+<div class="form-group">
+<label>Legenda</label>
+<textarea id="postLegenda" rows="4"></textarea>
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('conteudoModal')">Cancelar</button>
+<button class="btn" onclick="addPost()">Salvar</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MODAL TRÁFEGO -->
+
+<div class="modal" id="trafegoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Nova campanha</h3>
+<button onclick="closeModal('trafegoModal')">×</button>
+</div>
+
+<div class="form-group">
+<label>Campanha</label>
+<input class="input" id="campNome">
+</div>
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="campCliente">
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Investimento</label>
+<input class="input" id="campInvest" type="number">
+</div>
+
+<div class="form-group">
+<label>Leads</label>
+<input class="input" id="campLeads" type="number">
+</div>
+
+<div class="form-group">
+<label>Faturamento</label>
+<input class="input" id="campFat" type="number">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('trafegoModal')">Cancelar</button>
+<button class="btn" onclick="addCampanha()">Salvar</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MODAL LEAD -->
+
+<div class="modal" id="leadModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo lead</h3>
+<button onclick="closeModal('leadModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Nome</label>
+<input class="input" id="leadNome">
+</div>
+
+<div class="form-group">
+<label>WhatsApp</label>
+<input class="input" id="leadWhatsapp">
+</div>
+
+<div class="form-group">
+<label>Interesse</label>
+<input class="input" id="leadInteresse">
+</div>
+
+<div class="form-group">
+<label>Valor potencial</label>
+<input class="input" id="leadValor" type="number">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="leadStatus">
+<option>Novo</option>
+<option>Contatado</option>
+<option>Interessado</option>
+<option>Proposta</option>
+<option>Negociação</option>
+<option>Venda</option>
+<option>Perdido</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Próximo follow-up</label>
+<input class="input" id="leadFollow" type="date">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('leadModal')">Cancelar</button>
+<button class="btn" onclick="addLead()">Salvar lead</button>
+</div>
+
+</div>
+</div>
+
+
+<!-- MODAL PAGAMENTO -->
+
+<div class="modal" id="pagamentoModal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+<h3>Novo recebimento</h3>
+<button onclick="closeModal('pagamentoModal')">×</button>
+</div>
+
+<div class="form-grid">
+
+<div class="form-group">
+<label>Cliente</label>
+<input class="input" id="pagCliente">
+</div>
+
+<div class="form-group">
+<label>Valor</label>
+<input class="input" id="pagValor" type="number">
+</div>
+
+<div class="form-group">
+<label>Vencimento</label>
+<input class="input" id="pagVenc" type="date">
+</div>
+
+<div class="form-group">
+<label>Status</label>
+<select id="pagStatus">
+<option>Recebido</option>
+<option>A receber</option>
+<option>Inadimplente</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Comissão (%)</label>
+<input class="input" id="pagComissao" type="number" value="0">
+</div>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" onclick="closeModal('pagamentoModal')">Cancelar</button>
+<button class="btn" onclick="addPagamento()">Salvar</button>
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+const STORAGE_KEY = "n7_company_data_v1";
+
+let db = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+
+    clientes: [],
+    contratos: [],
+    posts: [],
+    campanhas: [],
+    leads: [],
+    pagamentos: []
+
+};
+
+function save(){
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
+    renderAll();
+
+}
+
+function money(value){
+
+    return Number(value || 0).toLocaleString("pt-BR",{
+        style:"currency",
+        currency:"BRL"
+    });
+
+}
+
+function showPage(id,btn){
+
+    document.querySelectorAll(".page").forEach(p=>{
+        p.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".menu button").forEach(b=>{
+        b.classList.remove("active");
+    });
+
+    if(btn) btn.classList.add("active");
+
+    const titles = {
+        dashboard:"Dashboard",
+        clientes:"Clientes",
+        contratos:"Contratos",
+        conteudo:"Calendário de Conteúdo",
+        aprovacoes:"Aprovações",
+        trafego:"Tráfego Pago",
+        vendas:"Vendas & CRM",
+        relatorios:"Relatórios",
+        financeiro:"Financeiro"
+    };
+
+    document.getElementById("topTitle").textContent = titles[id] || "N7 Company";
+
+    document.getElementById("sidebar").classList.remove("open");
+
+}
+
+function toggleSidebar(){
+
+    document.getElementById("sidebar").classList.toggle("open");
+
+}
+
+function openModal(id){
+
+    document.getElementById(id).classList.add("show");
+
+}
+
+function closeModal(id){
+
+    document.getElementById(id).classList.remove("show");
+
+}
+
+function addCliente(){
+
+    const nome = document.getElementById("clienteNome").value.trim();
+
+    if(!nome){
+
+        alert("Informe o nome do cliente.");
+
+        return;
+
+    }
+
+    db.clientes.push({
+
+        id:Date.now(),
+        nome,
+        empresa:document.getElementById("clienteEmpresa").value,
+        plano:document.getElementById("clientePlano").value,
+        valor:Number(document.getElementById("clienteValor").value || 0),
+        status:"Ativo"
+
+    });
+
+    save();
+
+    closeModal("clienteModal");
+
+    document.querySelectorAll("#clienteModal input").forEach(i=>i.value="");
+
+}
+
+function deleteCliente(id){
+
+    if(!confirm("Excluir este cliente?")) return;
+
+    db.clientes = db.clientes.filter(c=>c.id !== id);
+
+    save();
+
+}
+
+function addContrato(){
+
+    db.contratos.push({
+
+        id:Date.now(),
+
+        cliente:document.getElementById("contratoCliente").value,
+
+        inicio:document.getElementById("contratoInicio").value,
+
+        vencimento:document.getElementById("contratoVencimento").value,
+
+        valor:Number(document.getElementById("contratoValor").value || 0),
+
+        status:"Ativo"
+
+    });
+
+    save();
+
+    closeModal("contratoModal");
+
+}
+
+function addPost(){
+
+    db.posts.push({
+
+        id:Date.now(),
+
+        cliente:document.getElementById("postCliente").value,
+
+        tema:document.getElementById("postTema").value,
+
+        data:document.getElementById("postData").value,
+
+        status:document.getElementById("postStatus").value,
+
+        legenda:document.getElementById("postLegenda").value
+
+    });
+
+    save();
+
+    closeModal("conteudoModal");
+
+}
+
+function addCampanha(){
+
+    db.campanhas.push({
+
+        id:Date.now(),
+
+        nome:document.getElementById("campNome").value,
+
+        cliente:document.getElementById("campCliente").value,
+
+        investimento:Number(document.getElementById("campInvest").value || 0),
+
+        leads:Number(document.getElementById("campLeads").value || 0),
+
+        faturamento:Number(document.getElementById("campFat").value || 0)
+
+    });
+
+    save();
+
+    closeModal("trafegoModal");
+
+}
+
+function addLead(){
+
+    db.leads.push({
+
+        id:Date.now(),
+
+        nome:document.getElementById("leadNome").value,
+
+        whatsapp:document.getElementById("leadWhatsapp").value,
+
+        interesse:document.getElementById("leadInteresse").value,
+
+        valor:Number(document.getElementById("leadValor").value || 0),
+
+        status:document.getElementById("leadStatus").value,
+
+        follow:document.getElementById("leadFollow").value
+
+    });
+
+    save();
+
+    closeModal("leadModal");
+
+}
+
+function addPagamento(){
+
+    db.pagamentos.push({
+
+        id:Date.now(),
+
+        cliente:document.getElementById("pagCliente").value,
+
+        valor:Number(document.getElementById("pagValor").value || 0),
+
+        vencimento:document.getElementById("pagVenc").value,
+
+        status:document.getElementById("pagStatus").value,
+
+        comissao:Number(document.getElementById("pagComissao").value || 0)
+
+    });
+
+    save();
+
+    closeModal("pagamentoModal");
+
+}
+
+function renderClientes(){
+
+    const table = document.getElementById("clientesTable");
+
+    table.innerHTML="";
+
+    db.clientes.forEach(c=>{
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td><strong>${escapeHTML(c.nome)}</strong></td>
+
+            <td>${escapeHTML(c.empresa || "-")}</td>
+
+            <td>${escapeHTML(c.plano)}</td>
+
+            <td>${money(c.valor)}</td>
+
+            <td><span class="badge green">${c.status}</span></td>
+
+            <td>
+
+                <button class="btn btn-danger btn-small" onclick="deleteCliente(${c.id})">
+
+                    Excluir
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+function renderContratos(){
+
+    const table = document.getElementById("contratosTable");
+
+    table.innerHTML="";
+
+    db.contratos.forEach(c=>{
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${escapeHTML(c.cliente)}</td>
+
+            <td>${formatDate(c.inicio)}</td>
+
+            <td>${formatDate(c.vencimento)}</td>
+
+            <td>${money(c.valor)}</td>
+
+            <td><span class="badge green">${c.status}</span></td>
+
+        </tr>
+
+        `;
+
+    });
+
+}
+
+function renderPosts(){
+
+    const approvals = document.getElementById("aprovacoesTable");
+
+    approvals.innerHTML="";
+
+    db.posts.forEach(p=>{
+
+        if(p.status !== "Aguardando aprovação") return;
+
+        approvals.innerHTML += `
+
+        <tr>
+
+            <td>${escapeHTML(p.cliente)}</td>
+
+            <td>${escapeHTML(p.tema)}</td>
+
+            <td>${formatDate(p.data)}</td>
+
+            <td><span class="badge yellow">${p.status}</span></td>
+
+            <td>
+
+                <button class="btn btn-small" onclick="approvePost(${p.id})">
+
+                    Aprovar
+
+                </button>
+
+            </td>
+
+        </tr>
+
+        `;
+
+    });
+
+    renderCalendar();
+
+}
+
+function approvePost(id){
+
+    const post = db.posts.find(p=>p.id === id);
+
+    if(post){
+
+        post.status = "Aprovado";
+
+        save();
+
+    }
+
+}
+
+function renderCalendar(){
+
+    const container = document.getElementById("calendarDays");
+
+    container.innerHTML="";
+
+    const now = new Date();
+
+    const year = now.getFullYear();
+
+    const month = now.getMonth();
+
+    const firstDay = new Date(year,month,1).getDay();
+
+    const days = new Date(year,month+1,0).getDate();
+
+    for(let i=0;i<firstDay;i++){
+
+        container.innerHTML += `<div></div>`;
+
+    }
+
+    for(let d=1;d<=days;d++){
+
+        const date = `${year}-${String(month+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+
+        const posts = db.posts.filter(p=>p.data === date);
+
+        let events = posts.map(p=>`
+
+            <div class="event">
+
+                ${escapeHTML(p.cliente)}<br>
+
+                ${escapeHTML(p.tema)}
+
+            </div>
+
+        `).join("");
+
+        container.innerHTML += `
+
+            <div class="day">
+
+                <div class="day-number">${d}</div>
+
+                ${events}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+function renderTrafego(){
+
+    const table = document.getElementById("trafegoTable");
+
+    table.innerHTML="";
+
+    let invest=0;
+
+    let leads=0;
+
+    let fat=0;
+
+    db.campanhas.forEach(c=>{
+
+        invest += c.investimento;
+
+        leads += c.leads;
+
+        fat += c.faturamento;
+
+        const cpl = c.leads ? c.investimento/c.leads : 0;
+
+        const roas = c.investimento ? c.faturamento/c.investimento : 0;
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${escapeHTML(c.nome)}</td>
+
+            <td>${escapeHTML(c.cliente)}</td>
+
+            <td>${money(c.investimento)}</td>
+
+            <td>${c.leads}</td>
+
+            <td>${money(cpl)}</td>
+
+            <td>${money(c.faturamento)}</td>
+
+            <td>${roas.toFixed(2)}x</td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById("trafInvest").textContent = money(invest);
+
+    document.getElementById("trafLeads").textContent = leads;
+
+    document.getElementById("trafCPL").textContent = money(leads ? invest/leads : 0);
+
+    document.getElementById("trafROAS").textContent = (invest ? fat/invest : 0).toFixed(2)+"x";
+
+}
+
+function renderLeads(){
+
+    const table = document.getElementById("leadsTable");
+
+    table.innerHTML="";
+
+    let propostas=0;
+
+    let vendas=0;
+
+    let faturamento=0;
+
+    db.leads.forEach(l=>{
+
+        if(l.status === "Proposta") propostas++;
+
+        if(l.status === "Venda"){
+
+            vendas++;
+
+            faturamento += l.valor;
+
+        }
+
+        let badge = "blue";
+
+        if(l.status === "Venda") badge="green";
+
+        if(l.status === "Perdido") badge="red";
+
+        if(l.status === "Proposta") badge="yellow";
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td><strong>${escapeHTML(l.nome)}</strong></td>
+
+            <td>${escapeHTML(l.whatsapp || "-")}</td>
+
+            <td>${escapeHTML(l.interesse || "-")}</td>
+
+            <td><span class="badge ${badge}">${l.status}</span></td>
+
+            <td>${formatDate(l.follow)}</td>
+
+            <td>${money(l.valor)}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById("salesLeads").textContent=db.leads.length;
+
+    document.getElementById("salesPropostas").textContent=propostas;
+
+    document.getElementById("salesQtd").textContent=vendas;
+
+    document.getElementById("salesTotal").textContent=money(faturamento);
+
+}
+
+function renderFinanceiro(){
+
+    const table=document.getElementById("financeiroTable");
+
+    table.innerHTML="";
+
+    let recebido=0;
+
+    let receber=0;
+
+    let inadimplente=0;
+
+    let comissao=0;
+
+    db.pagamentos.forEach(p=>{
+
+        if(p.status==="Recebido") recebido+=p.valor;
+
+        if(p.status==="A receber") receber+=p.valor;
+
+        if(p.status==="Inadimplente") inadimplente+=p.valor;
+
+        comissao += p.valor*(p.comissao/100);
+
+        let badge="blue";
+
+        if(p.status==="Recebido") badge="green";
+
+        if(p.status==="A receber") badge="yellow";
+
+        if(p.status==="Inadimplente") badge="red";
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${escapeHTML(p.cliente)}</td>
+
+            <td>${money(p.valor)}</td>
+
+            <td>${formatDate(p.vencimento)}</td>
+
+            <td><span class="badge ${badge}">${p.status}</span></td>
+
+            <td>${money(p.valor*(p.comissao/100))}</td>
+
+        </tr>
+
+        `;
+
+    });
+
+    document.getElementById("finRecebido").textContent=money(recebido);
+
+    document.getElementById("finReceber").textContent=money(receber);
+
+    document.getElementById("finInadimplente").textContent=money(inadimplente);
+
+    document.getElementById("finComissao").textContent=money(comissao);
+
+}
+
+function renderDashboard(){
+
+    const clientesAtivos=db.clientes.filter(c=>c.status==="Ativo");
+
+    const receita=db.clientes.reduce((sum,c)=>sum+Number(c.valor||0),0);
+
+    const vendas=db.leads
+
+        .filter(l=>l.status==="Venda")
+
+        .reduce((sum,l)=>sum+Number(l.valor||0),0);
+
+    document.getElementById("dashClientes").textContent=clientesAtivos.length;
+
+    document.getElementById("dashReceita").textContent=money(receita);
+
+    document.getElementById("dashLeads").textContent=db.leads.length;
+
+    document.getElementById("dashVendas").textContent=money(vendas);
+
+    document.getElementById("clientCount").textContent=db.clientes.length;
+
+    const table=document.getElementById("dashboardClients");
+
+    table.innerHTML="";
+
+    db.clientes.slice(-5).reverse().forEach(c=>{
+
+        table.innerHTML += `
+
+        <tr>
+
+            <td>${escapeHTML(c.nome)}</td>
+
+            <td>${escapeHTML(c.plano)}</td>
+
+            <td><span class="badge green">${c.status}</span></td>
+
+        </tr>
+
+        `;
+
+    });
+
+    renderChart();
+
+}
+
+function renderChart(){
+
+    const chart=document.getElementById("revenueChart");
+
+    chart.innerHTML="";
+
+    const months=["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago"];
+
+    const base=db.clientes.reduce((s,c)=>s+c.valor,0);
+
+    const values=months.map((m,i)=>{
+
+        return Math.round(base*(0.45+i*0.07));
+
+    });
+
+    const max=Math.max(...values,1);
+
+    values.forEach((v,i)=>{
+
+        const height=(v/max)*180;
+
+        chart.innerHTML += `
+
+        <div class="bar-container">
+
+            <div class="bar-value">${money(v)}</div>
+
+            <div class="bar" style="height:${height}px"></div>
+
+            <div class="bar-label">${months[i]}</div>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function gerarRelatorio(){
+
+    const receita=db.clientes.reduce((s,c)=>s+c.valor,0);
+
+    const leads=db.leads.length;
+
+    const vendas=db.leads.filter(l=>l.status==="Venda");
+
+    const faturamento=vendas.reduce((s,l)=>s+l.valor,0);
+
+    const invest=db.campanhas.reduce((s,c)=>s+c.investimento,0);
+
+    const cpl=leads?invest/leads:0;
+
+    const roas=invest?faturamento/invest:0;
+
+    document.getElementById("reportSummary").innerHTML=`
+
+        <strong>Clientes ativos:</strong> ${db.clientes.length}<br>
+
+        <strong>Receita mensal:</strong> ${money(receita)}<br>
+
+        <strong>Leads:</strong> ${leads}<br>
+
+        <strong>Vendas:</strong> ${vendas.length}<br>
+
+        <strong>Faturamento:</strong> ${money(faturamento)}<br>
+
+        <strong>Investimento em tráfego:</strong> ${money(invest)}<br>
+
+        <strong>CPL:</strong> ${money(cpl)}<br>
+
+        <strong>ROAS:</strong> ${roas.toFixed(2)}x
+
+    `;
+
+}
+
+function backupData(){
+
+    const data=JSON.stringify(db,null,2);
+
+    const blob=new Blob([data],{type:"application/json"});
+
+    const url=URL.createObjectURL(blob);
+
+    const a=document.createElement("a");
+
+    a.href=url;
+
+    a.download="backup-n7-company.json";
+
+    a.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+function formatDate(date){
+
+    if(!date) return "-";
+
+    const parts=date.split("-");
+
+    if(parts.length!==3) return date;
+
+    return `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+}
+
+function escapeHTML(str){
+
+    return String(str || "")
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+function renderAll(){
+
+    renderClientes();
+
+    renderContratos();
+
+    renderPosts();
+
+    renderTrafego();
+
+    renderLeads();
+
+    renderFinanceiro();
+
+    renderDashboard();
+
+    gerarRelatorio();
+
+}
+
+renderAll();
+
+</script>
+
+</body>
+</html>
